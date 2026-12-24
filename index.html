@@ -619,6 +619,13 @@
             flex: 1;
             text-align: center;
         }
+
+        @media (max-width: 768px) {
+            .bokeh-orb { filter: blur(16px); opacity: 0.34; }
+            #gift-hud, #settings-toggle, #settings-panel, #riddle-modal {
+                backdrop-filter: none;
+            }
+        }
     </style>
 </head>
 
@@ -820,12 +827,14 @@
         };
 
 
+        const isMobile = /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent) || window.innerWidth <= 768;
+
         const CONFIG = {
-            goldCount: 6500,    // Hạt bụi tiên hồng trắng tạo dáng cây thông nhiều tầng
-            redCount: 450,      // Tia sao lấp lánh 4 cánh
-            giftCount: 180,     // Hạt pha lê phụ
-            floorCount: 1200,   // Vầng bụi sáng dưới gốc cây
-            snowCount: 650,     // Bụi tuyết / bão tuyết / đom đóm
+            goldCount: isMobile ? 2400 : 4200,   // Tự giảm hạt trên điện thoại cho mượt
+            redCount: isMobile ? 160 : 280,      // Tia sao lấp lánh 4 cánh
+            giftCount: isMobile ? 80 : 120,      // Hạt pha lê phụ
+            floorCount: isMobile ? 400 : 700,    // Vầng bụi sáng dưới gốc cây
+            snowCount: isMobile ? 260 : 400,     // Bụi tuyết / bão tuyết / đom đóm
             explodeRadius: 65,
             photoOrbitRadius: 25,
             treeHeight: 74,
@@ -1020,15 +1029,15 @@
             camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
             camera.position.set(0, -2, 104);
 
-            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer = new THREE.WebGLRenderer({ antialias: !isMobile, alpha: true });
             renderer.setClearColor(0x000000, 0);
             renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.25 : 1.75));
             container.appendChild(renderer.domElement);
 
             // Tạo hệ hạt cây thông hồng trắng nhiều tầng + sao lấp lánh + vầng sáng đáy + tuyết
-            groupGold = createParticleSystem('gold', CONFIG.goldCount, 1.65);
-            groupRed = createParticleSystem('red', CONFIG.redCount, 3.6);
+            groupGold = createParticleSystem('gold', CONFIG.goldCount, isMobile ? 2.1 : 1.85);
+            groupRed = createParticleSystem('red', CONFIG.redCount, isMobile ? 4.0 : 3.7);
             groupGift = createParticleSystem('gift', CONFIG.giftCount, 2.1);
             groupFloor = createFloorHalo(CONFIG.floorCount);
             groupSnow = createAmbientSnow(CONFIG.snowCount);
@@ -1505,7 +1514,10 @@
                 } else {
                     groupSnow.visible = true;
                     const sPos = groupSnow.geometry.attributes.position.array;
-                    const limit = (currentWeather === 'blizzard') ? sPos.length : (currentWeather === 'snow' ? 220 * 3 : 180 * 3);
+                    const limit = Math.min(
+                        sPos.length,
+                        (currentWeather === 'blizzard') ? sPos.length : (currentWeather === 'snow' ? (isMobile ? 140 : 200) * 3 : (isMobile ? 110 : 160) * 3)
+                    );
                     if (currentWeather === 'blizzard') {
                         groupSnow.rotation.y += 0.002;
                         for (let i = 0; i < limit; i += 3) {
@@ -2011,7 +2023,7 @@
 
             const cameraUtils = new Camera(video, {
                 onFrame: async () => {
-                    frameCnt++; if (frameCnt % 3 !== 0) return;
+                    frameCnt++; if (frameCnt % (isMobile ? 5 : 3) !== 0) return;
                     await hands.send({ image: video });
                 }, width: 320, height: 240
             });
