@@ -165,12 +165,15 @@
             position: absolute;
             top: 15px;
             right: 15px;
-            width: 120px;
-            height: 90px;
-            border: 2px solid rgba(255, 0, 0, 0.5);
+            width: 200px;
+            height: 150px;
+            border: 2px solid rgba(255, 190, 225, 0.7);
+            box-shadow: 0 0 18px rgba(255, 150, 200, 0.35);
             transform: scaleX(-1);
-            opacity: 0.6;
-            border-radius: 8px;
+            opacity: 0.85;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.35);
+            z-index: 155;
         }
 
         #error-log {
@@ -444,7 +447,7 @@
         #settings-toggle {
             display: none;
             position: absolute;
-            top: 118px;
+            top: 178px;
             right: 15px;
             z-index: 160;
             background: rgba(15, 8, 22, 0.82);
@@ -467,7 +470,7 @@
         #settings-panel {
             display: none;
             position: absolute;
-            top: 158px;
+            top: 218px;
             right: 15px;
             z-index: 160;
             width: 248px;
@@ -621,8 +624,28 @@
         }
 
         @media (max-width: 768px) {
-            .bokeh-orb { filter: blur(16px); opacity: 0.34; }
-            #gift-hud, #settings-toggle, #settings-panel, #riddle-modal {
+            #camera-preview {
+                width: 150px;
+                height: 112px;
+            }
+
+            #settings-toggle {
+                top: 138px;
+            }
+
+            #settings-panel {
+                top: 178px;
+            }
+
+            .bokeh-orb {
+                filter: blur(16px);
+                opacity: 0.34;
+            }
+
+            #gift-hud,
+            #settings-toggle,
+            #settings-panel,
+            #riddle-modal {
                 backdrop-filter: none;
             }
         }
@@ -753,6 +776,7 @@
             './res/img(4).jpg',
             './res/img(5).jpg',
             './res/img(6).jpg',
+            './res/img(7).jpg',
         ];
         shuffleArray(photoFiles);
         const photoTextures = [];
@@ -1329,7 +1353,7 @@
             const borderGeo = new THREE.PlaneGeometry(9, 9);
             const borderMat = new THREE.MeshBasicMaterial({ color: 0xFFD700 });
 
-            for (let i = 0; i < 5; i++) {
+            for (let i = 0; i < photoFiles.length; i++) {
                 const mat = new THREE.MeshBasicMaterial({
                     map: photoTextures[i], side: THREE.DoubleSide
                 });
@@ -1571,7 +1595,7 @@
                 titleMesh.visible = false; starMesh.visible = false;
 
                 const baseAngle = groupGold.rotation.y;
-                const angleStep = (Math.PI * 2) / 5;
+                const angleStep = (Math.PI * 2) / photoMeshes.length;
                 let bestIdx = 0; let maxZ = -999;
 
                 photoMeshes.forEach((mesh, i) => {
@@ -1966,6 +1990,8 @@
 
             const video = document.getElementsByClassName('input_video')[0];
             const canvas = document.getElementById('camera-preview');
+            canvas.width = 320;
+            canvas.height = 240;
             const ctx = canvas.getContext('2d');
             const statusDiv = document.getElementById('status');
 
@@ -1974,7 +2000,7 @@
             hands.setOptions({ maxNumHands: 1, modelComplexity: 0, minDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
 
             hands.onResults(results => {
-                ctx.clearRect(0, 0, 100, 75); ctx.drawImage(results.image, 0, 0, 100, 75);
+                ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(results.image, 0, 0, canvas.width, canvas.height);
 
                 // Giữ nguyên hiệu ứng lốc xoáy mở đầu, không để camera ngắt giữa chừng
                 if (state === 'INTRO') return;
@@ -2035,7 +2061,7 @@
         });
         window.addEventListener('keydown', (e) => {
             if (state !== 'EXPLODE' && state !== 'PHOTO') return;
-            const step = (Math.PI * 2) / 5;
+            const step = (Math.PI * 2) / Math.max(1, photoMeshes.length);
             if (e.key === 'ArrowLeft') orbitTargetY += step;
             if (e.key === 'ArrowRight') orbitTargetY -= step;
         });
