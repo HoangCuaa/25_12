@@ -442,6 +442,27 @@
             box-shadow: 0 0 18px rgba(255, 215, 0, 0.3);
         }
 
+        .gift-voucher {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1.5px dashed rgba(255, 215, 0, 0.85);
+            background: rgba(255, 215, 0, 0.1);
+            color: #FFF6CC;
+            font-size: 14px;
+            line-height: 1.45;
+        }
+
+        .gift-voucher-label {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #FFD700;
+            margin-bottom: 4px;
+        }
+
         #grand-gift-btn {
             display: none;
             margin-top: 8px;
@@ -760,9 +781,9 @@
     </div>
     <div id="error-log"></div>
     <div id="gift-hud">
-        <div id="gift-hud-title">🎁 Quà Đã Mở: <span id="gift-progress">0/5</span></div>
+        <div id="gift-hud-title">🎁 Chọn 1 Hộp Quà: <span id="gift-progress">0/1</span></div>
         <div id="gift-slots"></div>
-        <div id="gift-hud-hint">Bấm vào hộp quà (trên cây hoặc ở đây) để giải đố!</div>
+        <div id="gift-hud-hint">Em chỉ được chọn 1 trong 5 hộp quà thôi nhé!</div>
     </div>
 
     <button id="settings-toggle" onclick="toggleSettingsPanel()">⚙️ Tùy Chỉnh</button>
@@ -831,10 +852,14 @@
             </div>
             <div id="gift-reveal-stage" class="gift-reveal">
                 <div class="modal-tag">🎉 Chúc Mừng! Quà Đã Mở</div>
-                <div class="gift-reveal-icon">🎁✨</div>
+                <div id="gift-reveal-icon" class="gift-reveal-icon">🎁✨</div>
                 <div id="gift-reveal-wish" class="gift-reveal-wish"></div>
-                <img id="gift-reveal-img" class="gift-reveal-img" src="" alt="Quà Giáng Sinh">
-                <button id="reveal-action-btn" class="modal-action-btn" onclick="handleRevealAction()">Tiếp Tục Khám Phá</button>
+                <div class="gift-voucher">
+                    <div class="gift-voucher-label">🎟️ Phiếu Quà Giáng Sinh</div>
+                    <div id="gift-reveal-voucher"></div>
+                </div>
+                <button id="reveal-action-btn" class="modal-action-btn" onclick="handleRevealAction()">Tiếp Tục Khám
+                    Phá</button>
             </div>
         </div>
     </div>
@@ -846,7 +871,7 @@
             <div class="grand-icon">🎁✨👑</div>
             <div class="grand-title">MÓN QUÀ SIÊU TO KHỔNG LỒ!</div>
             <div class="grand-message">
-                Xuất sắc! Em đã trả lời đúng cả <b>5/5 câu hỏi văn học siêu khó</b>!<br>
+                Xuất sắc! Em đã mở đúng chiếc hộp quà bí mật mình chọn!<br>
                 Cảm ơn em đã luôn ở bên cạnh và làm mùa Giáng Sinh này trở nên thật đặc biệt.<br>
                 <b>Merry Christmas! Chúc em luôn xinh đẹp, hạnh phúc & Yêu Em thật nhiều 🩷🎄</b>
             </div>
@@ -1107,6 +1132,8 @@
         const GIFTS_DATA = [
             {
                 name: "Hộp Quà Đỏ",
+                icon: "🤗",
+                voucher: "1 cái ôm thật chặt & một buổi dạo phố đêm Noel",
                 color: 0xD32F2F,
                 ribbon: 0xFFD700,
                 question: "Trong \"Chữ người tử tù\" của Nguyễn Tuân, tên riêng của viên quản ngục được tác giả nhắc đến mấy lần?",
@@ -1116,6 +1143,8 @@
             },
             {
                 name: "Hộp Quà Xanh Lá",
+                icon: "🍽️",
+                voucher: "1 bữa ăn tối đúng món em thích (không giới hạn đồ uống!)",
                 color: 0x2E7D32,
                 ribbon: 0xFFEB3B,
                 question: "Bài thơ \"Tây Tiến\" của Quang Dũng ban đầu có tên là gì trước khi được đổi lại?",
@@ -1125,6 +1154,8 @@
             },
             {
                 name: "Hộp Quà Vàng",
+                icon: "🎬",
+                voucher: "1 buổi xem phim cùng nhau (em được quyền chọn phim)",
                 color: 0xF9A825,
                 ribbon: 0xC62828,
                 question: "Trong \"Vợ chồng A Phủ\", Mị làm con dâu gạt nợ cho nhà thống lí Pá Tra vì món nợ ban đầu nào của cha mẹ?",
@@ -1134,6 +1165,8 @@
             },
             {
                 name: "Hộp Quà Tím",
+                icon: "🧋",
+                voucher: "1 ly trà sữa",
                 color: 0x6A1B9A,
                 ribbon: 0xFFD700,
                 question: "Tập thơ \"Từ ấy\" của Tố Hữu gồm 3 phần: \"Máu lửa\", \"Xiềng xích\" và phần thứ ba là gì?",
@@ -1143,6 +1176,8 @@
             },
             {
                 name: "Hộp Quà Xanh Dương",
+                icon: "🌟",
+                voucher: "1 điều ước tùy chọn — em muốn gì anh chiều nấy!",
                 color: 0x1565C0,
                 ribbon: 0xFFFFFF,
                 question: "Trong \"Chiếc thuyền ngoài xa\" (Nguyễn Minh Châu), nhiếp ảnh gia Phùng về vùng biển miền Trung chụp ảnh vào tháng mấy?",
@@ -1150,7 +1185,7 @@
                 answer: 2,
                 wish: "🎁 Chúc mừng em đã mở khóa món quà thứ 5! Merry Christmas! Yêu Em 🩷!"
             }
-        ].map((item, idx) => ({ ...item, unlocked: false, failed: false, photoUrl: photoFiles[idx % photoFiles.length] }));
+        ].map(item => ({ ...item, unlocked: false, failed: false }));
 
         let state = 'INTRO';
         let introStartTime = 0;
@@ -1257,8 +1292,11 @@
                     obj = obj.parent;
                 }
                 if (obj && obj.userData.giftIndex !== undefined) {
-                    const gData = GIFTS_DATA[obj.userData.giftIndex];
-                    return (gData && gData.failed) ? -1 : obj.userData.giftIndex;
+                    const idx = obj.userData.giftIndex;
+                    const gData = GIFTS_DATA[idx];
+                    if (gData && gData.failed) return -1;
+                    if (pickedGiftIndex !== null && idx !== pickedGiftIndex) return -1;
+                    return idx;
                 }
             }
             return -1;
@@ -1638,7 +1676,7 @@
                     state = 'TREE';
                     const statusDiv = document.getElementById('status');
                     if (statusDiv) {
-                        statusDiv.innerText = "🎄 Giang Sinh An Lanh 🎄";
+                        statusDiv.innerText = "🎄 Giáng Sinh An Lành 🎄";
                         statusDiv.style.color = "#FFD700";
                     }
                 }
@@ -1766,7 +1804,8 @@
                 giftGroup.position.y = giftGroup.userData.baseY + Math.sin(time * 2 + i) * 1.5;
                 giftGroup.rotation.y += 0.015;
 
-                if (data.failed) {
+                const isLockedOut = (pickedGiftIndex !== null && i !== pickedGiftIndex);
+                if (data.failed || isLockedOut) {
                     giftGroup.scale.lerp(new THREE.Vector3(0, 0, 0), 0.15);
                     giftGroup.visible = giftGroup.scale.x > 0.03;
                 } else if (state === 'INTRO') {
@@ -1791,21 +1830,36 @@
         // ==========================================
         // 4. Vandiep
         // ==========================================
+        let pickedGiftIndex = null;
+
         function renderGiftHud() {
             const hud = document.getElementById('gift-hud');
             const slotsEl = document.getElementById('gift-slots');
             const progressEl = document.getElementById('gift-progress');
+            const hintEl = document.getElementById('gift-hud-hint');
             hud.style.display = 'block';
 
-            const unlockedCount = GIFTS_DATA.filter(g => g.unlocked).length;
-            progressEl.innerText = `${unlockedCount}/${GIFTS_DATA.length}`;
+            const hasUnlocked = GIFTS_DATA.some(g => g.unlocked);
+            const hasFailed = GIFTS_DATA.some(g => g.failed);
+            progressEl.innerText = `${hasUnlocked ? 1 : 0}/1`;
+
+            if (hintEl) {
+                if (hasUnlocked) {
+                    hintEl.innerText = 'Chúc mừng em! Bấm nút bên dưới để nhận quà siêu to!';
+                } else if (hasFailed) {
+                    hintEl.innerText = 'Em đã dùng lượt chọn duy nhất và trả lời sai 😔';
+                } else {
+                    hintEl.innerText = 'Em chỉ được chọn 1 trong 5 hộp quà thôi nhé!';
+                }
+            }
 
             slotsEl.innerHTML = '';
             GIFTS_DATA.forEach((gift, idx) => {
                 const slot = document.createElement('div');
+                const lockedOut = (pickedGiftIndex !== null && idx !== pickedGiftIndex);
                 let cls = 'gift-slot';
                 let icon = '🔒';
-                let tip = `${gift.name} (Bấm để giải đố - sai sẽ mất quà!)`;
+                let tip = `${gift.name} (Chỉ được chọn 1 trong 5 hộp!)`;
                 if (gift.unlocked) {
                     cls += ' unlocked';
                     icon = '🎁';
@@ -1813,12 +1867,16 @@
                 } else if (gift.failed) {
                     cls += ' failed';
                     icon = '❌';
-                    tip = `${gift.name} (Đã bỏ lỡ - không thể chọn lại)`;
+                    tip = `${gift.name} (Trả lời sai - đã mất lượt)`;
+                } else if (lockedOut) {
+                    cls += ' failed';
+                    icon = '🔒';
+                    tip = 'Đã dùng lượt chọn hộp quà duy nhất';
                 }
                 slot.className = cls;
                 slot.title = tip;
                 slot.innerHTML = `${icon}<span class="gift-slot-badge">${idx + 1}</span>`;
-                if (!gift.failed) {
+                if (!gift.failed && !lockedOut) {
                     slot.onclick = () => openGiftModal(idx);
                 }
                 slotsEl.appendChild(slot);
@@ -1832,20 +1890,19 @@
                 grandBtn.onclick = openGrandGiftModal;
                 hud.appendChild(grandBtn);
             }
-            const allUnlocked = GIFTS_DATA.every(g => g.unlocked);
-            grandBtn.classList.toggle('show', allUnlocked);
+            grandBtn.classList.toggle('show', hasUnlocked);
         }
 
         function handleRevealAction() {
-            const allUnlocked = GIFTS_DATA.every(g => g.unlocked);
+            const hasUnlocked = GIFTS_DATA.some(g => g.unlocked);
             closeGiftModal();
-            if (allUnlocked) {
+            if (hasUnlocked) {
                 openGrandGiftModal();
             }
         }
 
         function openGrandGiftModal() {
-            if (!GIFTS_DATA.every(g => g.unlocked)) return;
+            if (!GIFTS_DATA.some(g => g.unlocked)) return;
             const gallery = document.getElementById('grand-gallery');
             if (gallery && gallery.children.length === 0) {
                 photoFiles.forEach(src => {
@@ -1865,6 +1922,7 @@
         function openGiftModal(index) {
             const gift = GIFTS_DATA[index];
             if (!gift || gift.failed) return;
+            if (pickedGiftIndex !== null && index !== pickedGiftIndex) return;
             activeGiftIndex = index;
             const modal = document.getElementById('riddle-modal');
             const riddleStage = document.getElementById('riddle-stage');
@@ -1875,13 +1933,12 @@
             if (gift.unlocked) {
                 riddleStage.style.display = 'none';
                 revealStage.classList.add('active');
+                document.getElementById('gift-reveal-icon').innerText = `${gift.icon}✨`;
                 document.getElementById('gift-reveal-wish').innerText = gift.wish;
-                document.getElementById('gift-reveal-img').src = gift.photoUrl;
+                document.getElementById('gift-reveal-voucher').innerText = gift.voucher;
                 const actionBtn = document.getElementById('reveal-action-btn');
                 if (actionBtn) {
-                    actionBtn.innerText = GIFTS_DATA.every(g => g.unlocked)
-                        ? '👑 Mở Quà Siêu To!'
-                        : 'Tiếp Tục Khám Phá';
+                    actionBtn.innerText = '👑 Mở Quà Siêu To!';
                 }
             } else {
                 revealStage.classList.remove('active');
@@ -1906,7 +1963,8 @@
 
         function checkAnswer(giftIndex, optionIndex, btnEl) {
             const gift = GIFTS_DATA[giftIndex];
-            if (gift.unlocked || gift.failed) return;
+            if (gift.unlocked || gift.failed || (pickedGiftIndex !== null && pickedGiftIndex !== giftIndex)) return;
+            pickedGiftIndex = giftIndex;
             const feedbackEl = document.getElementById('riddle-feedback');
             const allBtns = document.querySelectorAll('#riddle-options .option-btn');
             allBtns.forEach(b => b.disabled = true);
@@ -1927,7 +1985,7 @@
                 btnEl.classList.add('wrong');
                 gift.failed = true;
                 feedbackEl.style.color = '#ff8a80';
-                feedbackEl.innerText = 'Sai rồi! Bạn đã bỏ lỡ hộp quà này và không thể chọn lại 😔';
+                feedbackEl.innerText = 'Sai rồi! Bạn đã dùng lượt chọn duy nhất 😔';
                 renderGiftHud();
 
                 setTimeout(() => {
