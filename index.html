@@ -200,7 +200,7 @@
             padding: 10px 14px;
             color: #fff;
             box-shadow: 0 0 20px rgba(255, 215, 0, 0.25);
-            backdrop-filter: blur(6px);
+            backdrop-filter: none;
         }
 
         #gift-hud-title {
@@ -243,6 +243,13 @@
             box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
         }
 
+        .gift-slot.failed {
+            background: rgba(183, 28, 28, 0.35);
+            border-color: rgba(255, 82, 82, 0.7);
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
         .gift-slot-badge {
             position: absolute;
             bottom: -4px;
@@ -267,7 +274,7 @@
             inset: 0;
             z-index: 300;
             background: rgba(0, 0, 0, 0.75);
-            backdrop-filter: blur(5px);
+            backdrop-filter: none;
             align-items: center;
             justify-content: center;
             padding: 16px;
@@ -435,6 +442,98 @@
             box-shadow: 0 0 18px rgba(255, 215, 0, 0.3);
         }
 
+        #grand-gift-btn {
+            display: none;
+            margin-top: 8px;
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #2b1400;
+            background: linear-gradient(135deg, #fff3a1, #ffd700, #ff9f43);
+            border: 2px solid #fff;
+            box-shadow: 0 0 18px rgba(255, 215, 0, 0.7);
+            animation: pulse 1.2s infinite;
+            cursor: pointer;
+        }
+
+        #grand-gift-btn.show {
+            display: block;
+        }
+
+        #grand-gift-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 350;
+            background: rgba(8, 2, 14, 0.86);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        #grand-gift-modal.active {
+            display: flex;
+        }
+
+        .grand-card {
+            width: 100%;
+            max-width: 520px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: linear-gradient(155deg, #2d0d24 0%, #1a0f2e 55%, #2b1a06 100%);
+            border: 3px solid #FFD700;
+            border-radius: 24px;
+            padding: 26px 22px;
+            color: #fff;
+            box-shadow: 0 0 45px rgba(255, 215, 0, 0.55);
+            position: relative;
+            text-align: center;
+            animation: popIn 0.35s ease-out;
+        }
+
+        .grand-icon {
+            font-size: 64px;
+            margin-bottom: 6px;
+            animation: pulse 1.2s infinite;
+        }
+
+        .grand-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #FFE066;
+            margin: 6px 0 10px;
+            text-shadow: 0 0 14px rgba(255, 215, 0, 0.7);
+        }
+
+        .grand-message {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #FFF0F7;
+            margin-bottom: 14px;
+        }
+
+        .grand-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .grand-gallery img {
+            width: 100%;
+            height: 92px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1.5px solid rgba(255, 215, 0, 0.75);
+        }
+
+        .grand-gallery img:first-child {
+            grid-column: span 3;
+            height: 180px;
+        }
+
         .modal-action-btn {
             margin-top: 6px;
             padding: 10px 26px;
@@ -459,7 +558,7 @@
             font-weight: 700;
             box-shadow: 0 0 15px rgba(255, 160, 210, 0.28);
             animation: none;
-            backdrop-filter: blur(6px);
+            backdrop-filter: none;
         }
 
         #settings-toggle:hover {
@@ -480,7 +579,7 @@
             padding: 14px;
             color: #fff;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
-            backdrop-filter: blur(10px);
+            backdrop-filter: none;
             font-size: 12.5px;
         }
 
@@ -735,8 +834,24 @@
                 <div class="gift-reveal-icon">🎁✨</div>
                 <div id="gift-reveal-wish" class="gift-reveal-wish"></div>
                 <img id="gift-reveal-img" class="gift-reveal-img" src="" alt="Quà Giáng Sinh">
-                <button class="modal-action-btn" onclick="closeGiftModal()">Tiếp Tục Khám Phá</button>
+                <button id="reveal-action-btn" class="modal-action-btn" onclick="handleRevealAction()">Tiếp Tục Khám Phá</button>
             </div>
+        </div>
+    </div>
+
+    <div id="grand-gift-modal">
+        <div class="grand-card">
+            <button class="modal-close" onclick="closeGrandGiftModal()" title="Đóng">&times;</button>
+            <div class="modal-tag">👑 PHẦN THƯỞNG ĐẶC BIỆT 👑</div>
+            <div class="grand-icon">🎁✨👑</div>
+            <div class="grand-title">MÓN QUÀ SIÊU TO KHỔNG LỒ!</div>
+            <div class="grand-message">
+                Xuất sắc! Em đã trả lời đúng cả <b>5/5 câu hỏi văn học siêu khó</b>!<br>
+                Cảm ơn em đã luôn ở bên cạnh và làm mùa Giáng Sinh này trở nên thật đặc biệt.<br>
+                <b>Merry Christmas! Chúc em luôn xinh đẹp, hạnh phúc & Yêu Em thật nhiều 🩷🎄</b>
+            </div>
+            <div id="grand-gallery" class="grand-gallery"></div>
+            <button class="modal-action-btn" onclick="closeGrandGiftModal()">Nhận Quà & Ngắm Cây Thông</button>
         </div>
     </div>
 
@@ -785,29 +900,29 @@
 
         function createCustomTexture(type) {
             const canvas = document.createElement('canvas');
-            canvas.width = 128; canvas.height = 128;
+            canvas.width = 64; canvas.height = 64;
             const ctx = canvas.getContext('2d');
-            const cx = 64, cy = 64;
+            const cx = 32, cy = 32;
 
             if (type === 'gold_glow') {
                 // Hạt bụi tiên màu trắng hồng lấp lánh
-                const grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, 48);
+                const grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, 24);
                 grd.addColorStop(0, 'rgba(255, 255, 255, 1)');
                 grd.addColorStop(0.22, 'rgba(255, 224, 240, 0.92)');
                 grd.addColorStop(0.5, 'rgba(235, 148, 192, 0.45)');
                 grd.addColorStop(1, 'rgba(0, 0, 0, 0)');
                 ctx.fillStyle = grd;
-                ctx.fillRect(0, 0, 128, 128);
+                ctx.fillRect(0, 0, 64, 64);
 
             } else if (type === 'red_light') {
                 // Tia sao lấp lánh 4 cánh trắng hồng
-                const grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, 50);
+                const grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, 25);
                 grd.addColorStop(0, 'rgba(255, 255, 255, 1)');
                 grd.addColorStop(0.2, 'rgba(255, 214, 236, 0.9)');
                 grd.addColorStop(0.55, 'rgba(220, 130, 180, 0.25)');
                 grd.addColorStop(1, 'rgba(0, 0, 0, 0)');
                 ctx.fillStyle = grd;
-                ctx.fillRect(0, 0, 128, 128);
+                ctx.fillRect(0, 0, 64, 64);
 
                 // 4 cánh sao mảnh
                 ctx.save();
@@ -825,21 +940,21 @@
                     ctx.fill();
                     ctx.restore();
                 };
-                drawRay(0, 56, 3.2);
-                drawRay(Math.PI / 2, 56, 3.2);
-                drawRay(Math.PI / 4, 26, 1.8);
-                drawRay(-Math.PI / 4, 26, 1.8);
+                drawRay(0, 28, 1.8);
+                drawRay(Math.PI / 2, 28, 1.8);
+                drawRay(Math.PI / 4, 13, 1.0);
+                drawRay(-Math.PI / 4, 13, 1.0);
                 ctx.restore();
 
             } else if (type === 'gift_red') {
                 // Hạt pha lê hồng phấn nhẹ hòa vào cây thông
-                const grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, 42);
+                const grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, 21);
                 grd.addColorStop(0, 'rgba(255, 255, 255, 1)');
                 grd.addColorStop(0.35, 'rgba(255, 198, 224, 0.85)');
                 grd.addColorStop(0.7, 'rgba(210, 120, 165, 0.35)');
                 grd.addColorStop(1, 'rgba(0, 0, 0, 0)');
                 ctx.fillStyle = grd;
-                ctx.fillRect(0, 0, 128, 128);
+                ctx.fillRect(0, 0, 64, 64);
             }
             return new THREE.CanvasTexture(canvas);
         }
@@ -854,11 +969,11 @@
         const isMobile = /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent) || window.innerWidth <= 768;
 
         const CONFIG = {
-            goldCount: isMobile ? 2400 : 4200,   // Tự giảm hạt trên điện thoại cho mượt
-            redCount: isMobile ? 160 : 280,      // Tia sao lấp lánh 4 cánh
-            giftCount: isMobile ? 80 : 120,      // Hạt pha lê phụ
-            floorCount: isMobile ? 400 : 700,    // Vầng bụi sáng dưới gốc cây
-            snowCount: isMobile ? 260 : 400,     // Bụi tuyết / bão tuyết / đom đóm
+            goldCount: isMobile ? 1200 : 2200,   // Tối ưu mạnh cho máy yếu & điện thoại
+            redCount: isMobile ? 90 : 150,       // Tia sao lấp lánh 4 cánh
+            giftCount: isMobile ? 40 : 60,       // Hạt pha lê phụ
+            floorCount: isMobile ? 220 : 380,    // Vầng bụi sáng dưới gốc cây
+            snowCount: isMobile ? 140 : 220,     // Bụi tuyết / bão tuyết / đom đóm
             explodeRadius: 65,
             photoOrbitRadius: 25,
             treeHeight: 74,
@@ -994,17 +1109,17 @@
                 name: "Hộp Quà Đỏ",
                 color: 0xD32F2F,
                 ribbon: 0xFFD700,
-                question: "Ai mặc áo đỏ râu trắng, đi xe tuần lộc phát quà vào đêm Giáng Sinh?",
-                options: ["Ông già Noel", "Người tuyết", "Chú tuần lộc", "Yêu tinh xanh"],
-                answer: 0,
+                question: "Trong \"Chữ người tử tù\" của Nguyễn Tuân, tên riêng của viên quản ngục được tác giả nhắc đến mấy lần?",
+                options: ["1 lần", "2 lần", "3 lần", "Không lần nào"],
+                answer: 3,
                 wish: "🎄 Chúc em một mùa Giáng Sinh an lành, ấm áp và tràn ngập tiếng cười bên những người thân yêu!"
             },
             {
                 name: "Hộp Quà Xanh Lá",
                 color: 0x2E7D32,
                 ribbon: 0xFFEB3B,
-                question: "Cây gì quanh năm xanh tốt, đến Noel được trang trí đầy đèn màu và ngôi sao trên đỉnh?",
-                options: ["Cây dừa", "Cây thông Noel", "Cây bàng", "Cây tre"],
+                question: "Bài thơ \"Tây Tiến\" của Quang Dũng ban đầu có tên là gì trước khi được đổi lại?",
+                options: ["Tây Tiến hành", "Nhớ Tây Tiến", "Đường lên Tây Tiến", "Khúc ca Tây Tiến"],
                 answer: 1,
                 wish: "✨ Mong mọi điều ước tốt đẹp nhất của em trong năm mới đều sẽ thành hiện thực!"
             },
@@ -1012,8 +1127,8 @@
                 name: "Hộp Quà Vàng",
                 color: 0xF9A825,
                 ribbon: 0xC62828,
-                question: "Con vật nào có chiếc mũi đỏ rực, giúp kéo xe cho ông già Noel bay trên bầu trời?",
-                options: ["Gấu Bắc Cực", "Chim cánh cụt", "Chú tuần lộc", "Chú ngựa vằn"],
+                question: "Trong \"Vợ chồng A Phủ\", Mị làm con dâu gạt nợ cho nhà thống lí Pá Tra vì món nợ ban đầu nào của cha mẹ?",
+                options: ["Nợ tiền chữa bệnh cho mẹ Mị", "Nợ thuế đất và lúa giống", "Nợ tiền làm đám cưới cho cha mẹ Mị", "Nợ tiền mua thuốc phiện"],
                 answer: 2,
                 wish: "🦌 Chúc em luôn dồi dào sức khỏe, vững vàng tiến bước và gặt hái thật nhiều thành công!"
             },
@@ -1021,8 +1136,8 @@
                 name: "Hộp Quà Tím",
                 color: 0x6A1B9A,
                 ribbon: 0xFFD700,
-                question: "Thứ gì trắng muốt rơi từ bầu trời mùa đông lạnh giá, dùng để nặn người tuyết?",
-                options: ["Hạt mưa", "Bông tuyết", "Cát trắng", "Lá vàng"],
+                question: "Tập thơ \"Từ ấy\" của Tố Hữu gồm 3 phần: \"Máu lửa\", \"Xiềng xích\" và phần thứ ba là gì?",
+                options: ["Bình minh", "Giải phóng", "Tự do", "Cách mạng"],
                 answer: 1,
                 wish: "❄️ Giáng Sinh này chúc em luôn bình an, hạnh phúc và gặp thật nhiều may mắn!"
             },
@@ -1030,12 +1145,12 @@
                 name: "Hộp Quà Xanh Dương",
                 color: 0x1565C0,
                 ribbon: 0xFFFFFF,
-                question: "Đêm Giáng Sinh, trẻ em thường treo thứ gì ở đầu giường hoặc lò sưởi để chờ nhận quà?",
-                options: ["Chiếc mũ len", "Chiếc tất / vớ", "Đôi dép", "Cái cặp sách"],
-                answer: 1,
-                wish: "🎁 Chúc mừng em đã mở khóa món quà đặc biệt! Merry Christmas! Yêu Em 🩷!"
+                question: "Trong \"Chiếc thuyền ngoài xa\" (Nguyễn Minh Châu), nhiếp ảnh gia Phùng về vùng biển miền Trung chụp ảnh vào tháng mấy?",
+                options: ["Tháng năm", "Tháng sáu", "Tháng bảy", "Tháng tám"],
+                answer: 2,
+                wish: "🎁 Chúc mừng em đã mở khóa món quà thứ 5! Merry Christmas! Yêu Em 🩷!"
             }
-        ].map((item, idx) => ({ ...item, unlocked: false, photoUrl: photoFiles[idx % photoFiles.length] }));
+        ].map((item, idx) => ({ ...item, unlocked: false, failed: false, photoUrl: photoFiles[idx % photoFiles.length] }));
 
         let state = 'INTRO';
         let introStartTime = 0;
@@ -1060,9 +1175,9 @@
             container.appendChild(renderer.domElement);
 
             // Tạo hệ hạt cây thông hồng trắng nhiều tầng + sao lấp lánh + vầng sáng đáy + tuyết
-            groupGold = createParticleSystem('gold', CONFIG.goldCount, isMobile ? 2.1 : 1.85);
-            groupRed = createParticleSystem('red', CONFIG.redCount, isMobile ? 4.0 : 3.7);
-            groupGift = createParticleSystem('gift', CONFIG.giftCount, 2.1);
+            groupGold = createParticleSystem('gold', CONFIG.goldCount, isMobile ? 2.6 : 2.3);
+            groupRed = createParticleSystem('red', CONFIG.redCount, isMobile ? 4.4 : 4.1);
+            groupGift = createParticleSystem('gift', CONFIG.giftCount, 2.3);
             groupFloor = createFloorHalo(CONFIG.floorCount);
             groupSnow = createAmbientSnow(CONFIG.snowCount);
 
@@ -1142,7 +1257,8 @@
                     obj = obj.parent;
                 }
                 if (obj && obj.userData.giftIndex !== undefined) {
-                    return obj.userData.giftIndex;
+                    const gData = GIFTS_DATA[obj.userData.giftIndex];
+                    return (gData && gData.failed) ? -1 : obj.userData.giftIndex;
                 }
             }
             return -1;
@@ -1468,10 +1584,18 @@
             const targetKey = (targetState === 'TREE') ? 'tree' : 'explode';
             const targets = group.geometry.userData[(targetState === 'PHOTO') ? 'explode' : targetKey];
 
+            // Chỉ cập nhật buffer GPU khi hạt thực sự còn đang di chuyển về vị trí đích
+            let moved = false;
             for (let i = 0; i < positions.length; i++) {
-                positions[i] += (targets[i] - positions[i]) * speed;
+                const diff = targets[i] - positions[i];
+                if (diff > 0.04 || diff < -0.04) {
+                    positions[i] += diff * speed;
+                    moved = true;
+                }
             }
-            group.geometry.attributes.position.needsUpdate = true;
+            if (moved) {
+                group.geometry.attributes.position.needsUpdate = true;
+            }
 
             if (targetState === 'TREE') {
                 group.rotation.y += 0.0028;
@@ -1642,7 +1766,10 @@
                 giftGroup.position.y = giftGroup.userData.baseY + Math.sin(time * 2 + i) * 1.5;
                 giftGroup.rotation.y += 0.015;
 
-                if (state === 'INTRO') {
+                if (data.failed) {
+                    giftGroup.scale.lerp(new THREE.Vector3(0, 0, 0), 0.15);
+                    giftGroup.visible = giftGroup.scale.x > 0.03;
+                } else if (state === 'INTRO') {
                     const gScale = Math.max(0, Math.min(1, (introProgress - 0.65) / 0.35));
                     giftGroup.scale.set(gScale, gScale, gScale);
                     giftGroup.visible = gScale > 0.01;
@@ -1676,17 +1803,69 @@
             slotsEl.innerHTML = '';
             GIFTS_DATA.forEach((gift, idx) => {
                 const slot = document.createElement('div');
-                slot.className = 'gift-slot' + (gift.unlocked ? ' unlocked' : '');
-                slot.title = gift.unlocked ? `${gift.name} (Đã mở - bấm để xem lại)` : `${gift.name} (Bấm để giải đố)`;
-                slot.innerHTML = `${gift.unlocked ? '🎁' : '🔒'}<span class="gift-slot-badge">${idx + 1}</span>`;
-                slot.onclick = () => openGiftModal(idx);
+                let cls = 'gift-slot';
+                let icon = '🔒';
+                let tip = `${gift.name} (Bấm để giải đố - sai sẽ mất quà!)`;
+                if (gift.unlocked) {
+                    cls += ' unlocked';
+                    icon = '🎁';
+                    tip = `${gift.name} (Đã mở - bấm để xem lại)`;
+                } else if (gift.failed) {
+                    cls += ' failed';
+                    icon = '❌';
+                    tip = `${gift.name} (Đã bỏ lỡ - không thể chọn lại)`;
+                }
+                slot.className = cls;
+                slot.title = tip;
+                slot.innerHTML = `${icon}<span class="gift-slot-badge">${idx + 1}</span>`;
+                if (!gift.failed) {
+                    slot.onclick = () => openGiftModal(idx);
+                }
                 slotsEl.appendChild(slot);
             });
+
+            let grandBtn = document.getElementById('grand-gift-btn');
+            if (!grandBtn) {
+                grandBtn = document.createElement('button');
+                grandBtn.id = 'grand-gift-btn';
+                grandBtn.innerText = '👑 MỞ QUÀ SIÊU TO!';
+                grandBtn.onclick = openGrandGiftModal;
+                hud.appendChild(grandBtn);
+            }
+            const allUnlocked = GIFTS_DATA.every(g => g.unlocked);
+            grandBtn.classList.toggle('show', allUnlocked);
+        }
+
+        function handleRevealAction() {
+            const allUnlocked = GIFTS_DATA.every(g => g.unlocked);
+            closeGiftModal();
+            if (allUnlocked) {
+                openGrandGiftModal();
+            }
+        }
+
+        function openGrandGiftModal() {
+            if (!GIFTS_DATA.every(g => g.unlocked)) return;
+            const gallery = document.getElementById('grand-gallery');
+            if (gallery && gallery.children.length === 0) {
+                photoFiles.forEach(src => {
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.alt = 'Kỷ niệm Giáng Sinh';
+                    gallery.appendChild(img);
+                });
+            }
+            document.getElementById('grand-gift-modal').classList.add('active');
+        }
+
+        function closeGrandGiftModal() {
+            document.getElementById('grand-gift-modal').classList.remove('active');
         }
 
         function openGiftModal(index) {
-            activeGiftIndex = index;
             const gift = GIFTS_DATA[index];
+            if (!gift || gift.failed) return;
+            activeGiftIndex = index;
             const modal = document.getElementById('riddle-modal');
             const riddleStage = document.getElementById('riddle-stage');
             const revealStage = document.getElementById('gift-reveal-stage');
@@ -1698,10 +1877,16 @@
                 revealStage.classList.add('active');
                 document.getElementById('gift-reveal-wish').innerText = gift.wish;
                 document.getElementById('gift-reveal-img').src = gift.photoUrl;
+                const actionBtn = document.getElementById('reveal-action-btn');
+                if (actionBtn) {
+                    actionBtn.innerText = GIFTS_DATA.every(g => g.unlocked)
+                        ? '👑 Mở Quà Siêu To!'
+                        : 'Tiếp Tục Khám Phá';
+                }
             } else {
                 revealStage.classList.remove('active');
                 riddleStage.style.display = 'block';
-                document.getElementById('riddle-tag').innerText = `🎁 ${gift.name} (#${index + 1}) - Giải Đố Để Mở`;
+                document.getElementById('riddle-tag').innerText = `🎁 ${gift.name} (#${index + 1}) - Chỉ Được Chọn 1 Lần`;
                 document.getElementById('riddle-question').innerText = gift.question;
 
                 const optionsEl = document.getElementById('riddle-options');
@@ -1721,7 +1906,10 @@
 
         function checkAnswer(giftIndex, optionIndex, btnEl) {
             const gift = GIFTS_DATA[giftIndex];
+            if (gift.unlocked || gift.failed) return;
             const feedbackEl = document.getElementById('riddle-feedback');
+            const allBtns = document.querySelectorAll('#riddle-options .option-btn');
+            allBtns.forEach(b => b.disabled = true);
 
             if (optionIndex === gift.answer) {
                 btnEl.classList.add('correct');
@@ -1736,11 +1924,17 @@
                     }
                 }, 650);
             } else {
-                btnEl.classList.remove('wrong');
-                void btnEl.offsetWidth;
                 btnEl.classList.add('wrong');
+                gift.failed = true;
                 feedbackEl.style.color = '#ff8a80';
-                feedbackEl.innerText = 'Chưa đúng rồi, bạn thử chọn đáp án khác nhé! ❄️';
+                feedbackEl.innerText = 'Sai rồi! Bạn đã bỏ lỡ hộp quà này và không thể chọn lại 😔';
+                renderGiftHud();
+
+                setTimeout(() => {
+                    if (activeGiftIndex === giftIndex) {
+                        closeGiftModal();
+                    }
+                }, 1400);
             }
         }
 
@@ -2049,9 +2243,9 @@
 
             const cameraUtils = new Camera(video, {
                 onFrame: async () => {
-                    frameCnt++; if (frameCnt % (isMobile ? 5 : 3) !== 0) return;
+                    frameCnt++; if (frameCnt % (isMobile ? 6 : 4) !== 0) return;
                     await hands.send({ image: video });
-                }, width: 320, height: 240
+                }, width: isMobile ? 240 : 320, height: isMobile ? 180 : 240
             });
             cameraUtils.start();
         }
